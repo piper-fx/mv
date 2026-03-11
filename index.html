@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NEXUS — Watch Free</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06070d;
+  --ink1:#0a0c15;
+  --ink2:#10121f;
+  --ink3:#171a2d;
+  --rim:#ffffff0f;
+  --rim2:#ffffff18;
+  --neon:#c084fc;
+  --neon2:#818cf8;
+  --hot:#f43f5e;
+  --gold:#f59e0b;
+  --mint:#34d399;
+  --txt:#eef0ff;
+  --dim:#7c85a8;
+  --card:172px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh}
+::selection{background:var(--neon);color:#000}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--ink3);border-radius:4px}
+
+/* ─ ambient blobs ─ */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 20%,rgba(192,132,252,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%,rgba(129,140,248,.05) 0%,transparent 60%);
+}
+
+/* ══ NAV ══════════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:62px;
+  display:flex;align-items:center;gap:8px;
+  padding:0 28px;
+  background:rgba(6,7,13,.85);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--rim);
+}
+.logo{
+  font-size:1.45rem;font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(130deg,#fff 0%,var(--neon) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;margin-right:8px;flex-shrink:0;
+}
+.nav-tabs{display:flex;gap:2px;list-style:none}
+.nav-tabs a{
+  padding:6px 14px;border-radius:8px;
+  font-size:.82rem;font-weight:500;color:var(--dim);
+  cursor:pointer;transition:all .18s;display:block;
+}
+.nav-tabs a:hover{color:var(--txt);background:var(--rim)}
+.nav-tabs a.on{color:#fff;background:linear-gradient(135deg,rgba(192,132,252,.2),rgba(129,140,248,.2));border:1px solid rgba(192,132,252,.25)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  background:var(--ink2);border:1px solid var(--rim2);
+  border-radius:10px;padding:7px 14px;
+  transition:border-color .2s,width .3s;
+}
+.search-box:focus-within{border-color:rgba(192,132,252,.5)}
+.search-box svg{color:var(--dim);flex-shrink:0}
+#q{
+  background:none;border:none;outline:none;
+  color:var(--txt);font-family:'Outfit',sans-serif;
+  font-size:.88rem;width:200px;
+}
+#q::placeholder{color:var(--dim)}
+
+/* ══ HERO ═════════════════════════════════════════════ */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+#hbg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 15%;
+  transition:all 1.2s cubic-bezier(.4,0,.2,1);
+}
+#hbg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(6,7,13,.96) 20%,rgba(6,7,13,.4) 60%,rgba(6,7,13,.1) 100%),
+    linear-gradient(0deg,rgba(6,7,13,1) 0%,transparent 40%);
+}
+.hero-body{
+  position:relative;z-index:2;
+  padding:0 28px 72px;
+  max-width:600px;
+}
+.h-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--neon);margin-bottom:14px;
+}
+.h-label::before{content:'';width:20px;height:2px;background:var(--neon);border-radius:1px}
+.h-title{
+  font-size:clamp(2.6rem,5vw,4.8rem);font-weight:900;
+  line-height:.94;letter-spacing:-1.5px;
+  margin-bottom:14px;
+}
+.h-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.h-meta span{font-size:.78rem;color:var(--dim)}
+.h-meta .rat{color:var(--gold);font-weight:700;font-size:.88rem}
+.h-meta .pill{
+  background:var(--rim2);border:1px solid var(--rim);
+  padding:3px 9px;border-radius:5px;font-size:.72rem;
+}
+.h-desc{
+  font-size:.9rem;line-height:1.75;
+  color:rgba(238,240,255,.65);
+  margin-bottom:26px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:11px 22px;border-radius:10px;
+  font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;
+  cursor:pointer;border:none;transition:all .2s;white-space:nowrap;
+}
+.btn-w{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:#fff;
+  box-shadow:0 6px 28px rgba(192,132,252,.35);
+}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(192,132,252,.5)}
+.btn-i{
+  background:var(--rim2);color:var(--txt);
+  border:1px solid var(--rim2);backdrop-filter:blur(8px);
+}
+.btn-i:hover{background:var(--rim);transform:translateY(-2px)}
+.h-dots{position:absolute;bottom:28px;right:28px;display:flex;gap:6px;z-index:3}
+.dot{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);cursor:pointer;transition:all .35s}
+.dot.on{background:var(--neon);width:38px}
+
+/* ══ MAIN ══════════════════════════════════════════════ */
+main{padding:0 28px 80px;position:relative;z-index:1}
+.section{margin-bottom:36px}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-t{
+  font-size:1.15rem;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-t::before{
+  content:'';width:3px;height:1rem;
+  background:linear-gradient(to bottom,var(--neon),var(--neon2));
+  border-radius:2px;
+}
+.see{font-size:.73rem;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.see:hover{color:var(--neon)}
+
+/* ══ ROW ═══════════════════════════════════════════════ */
+.rw{position:relative}
+.row{
+  display:flex;gap:10px;
+  overflow-x:auto;scroll-behavior:smooth;
+  padding-bottom:6px;scrollbar-width:none;
+}
+.row::-webkit-scrollbar{display:none}
+.arr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;
+  background:var(--ink3);border:1px solid var(--rim2);
+  color:var(--txt);cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;z-index:10;
+}
+.arr:hover{background:var(--neon);border-color:var(--neon);box-shadow:0 0 18px rgba(192,132,252,.5)}
+.arr.l{left:-16px}.arr.r{right:-16px}
+
+/* ══ CARD ══════════════════════════════════════════════ */
+.card{
+  flex:0 0 var(--card);width:var(--card);
+  border-radius:10px;overflow:hidden;
+  background:var(--ink2);cursor:pointer;
+  position:relative;
+  border:1px solid transparent;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 20px 48px rgba(0,0,0,.6);
+  border-color:rgba(192,132,252,.35);
+  z-index:10;
+}
+.c-img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--ink3)}
+.c-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,7,13,.98) 0%,rgba(6,7,13,.4) 45%,transparent 70%);
+  opacity:0;transition:opacity .25s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:10px;
+}
+.card:hover .c-ov{opacity:1}
+.c-play{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:6px;font-size:.9rem;
+  box-shadow:0 4px 18px rgba(192,132,252,.55);
+}
+.c-ti{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.c-mt{font-size:.69rem;color:var(--dim);display:flex;justify-content:space-between}
+.c-mt .g{color:var(--gold)}
+.c-info{padding:8px 10px 10px}
+
+/* skeleton */
+.sk{
+  background:linear-gradient(90deg,var(--ink2) 25%,var(--ink3) 50%,var(--ink2) 75%);
+  background-size:200% 100%;animation:shi 1.5s infinite;border-radius:10px;
+}
+@keyframes shi{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-c{flex:0 0 var(--card);width:var(--card);aspect-ratio:2/3}
+
+/* ══ GRID PAGE ════════════════════════════════════════ */
+#gp{display:none}
+#gp.on{display:block}
+#hp.off{display:none}
+.g-title{font-size:1.5rem;font-weight:800;margin-bottom:20px;letter-spacing:-.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.empty{color:var(--dim);padding:60px;text-align:center;font-size:.95rem;grid-column:1/-1}
+.spin{
+  width:32px;height:32px;
+  border:3px solid var(--rim2);border-top-color:var(--neon);
+  border-radius:50%;animation:sp .7s linear infinite;
+  margin:48px auto;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ══ MODAL ════════════════════════════════════════════ */
+#ov{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.9);
+  display:none;align-items:center;justify-content:center;
+  padding:14px;backdrop-filter:blur(12px);
+}
+#ov.open{display:flex}
+.modal{
+  background:var(--ink1);border-radius:18px;
+  width:100%;max-width:980px;max-height:90vh;
+  overflow-y:auto;border:1px solid var(--rim);
+  box-shadow:0 48px 96px rgba(0,0,0,.8);
+  animation:pop .22s cubic-bezier(.34,1.56,.64,1);
+  position:relative;scrollbar-width:thin;
+  scrollbar-color:var(--ink3) transparent;
+}
+@keyframes pop{from{transform:scale(.9) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.m-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(0,0,0,.6);border:1px solid var(--rim);
+  color:#fff;cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  z-index:5;transition:all .2s;
+}
+.m-close:hover{background:var(--hot);border-color:var(--hot);transform:rotate(90deg)}
+
+/* ══ PLAYER SHELL ═════════════════════════════════════ */
+.player{
+  position:relative;width:100%;aspect-ratio:16/9;
+  background:#000;overflow:hidden;
+}
+.player iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:none;
+  /* pointer-events on so stream works; overlay catches clicks outside iframe */
+}
+.player-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--dim);background:var(--ink);
+}
+/* full overlay blocks all iframe clicks/redirects/popups */
+.player-guard{display:none}
+/* control bar */
+.player-bar{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  padding:8px 10px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  z-index:10;
+  opacity:0;transition:opacity .25s;
+  pointer-events:none;
+}
+.player-bar button{pointer-events:all}
+.player:hover .player-bar{opacity:1}
+.p-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);
+  color:#fff;cursor:pointer;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);transition:all .18s;flex-shrink:0;
+}
+.p-btn:hover{background:var(--neon);border-color:var(--neon);box-shadow:0 0 12px rgba(192,132,252,.5)}
+/* fullscreen mode */
+.player.fs{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;
+  aspect-ratio:unset!important;z-index:2000!important;
+  border-radius:0!important;
+}
+.player.fs .player-bar{opacity:1}
+/* rotate mode */
+.player.rotated{
+  position:fixed!important;
+  top:50%!important;left:50%!important;
+  width:100vh!important;height:100vw!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  aspect-ratio:unset!important;z-index:2000!important;
+}
+
+/* sources */
+.srcs{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;
+  background:var(--ink2);border-bottom:1px solid var(--rim);
+  overflow-x:auto;scrollbar-width:none;flex-wrap:wrap;
+}
+.srcs::-webkit-scrollbar{display:none}
+.src-lbl{font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);flex-shrink:0}
+.src{
+  padding:5px 12px;border-radius:7px;
+  font-size:.75rem;font-weight:600;
+  background:var(--ink3);border:1px solid var(--rim);
+  color:var(--dim);cursor:pointer;transition:all .18s;white-space:nowrap;
+}
+.src:hover,.src.on{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  border-color:transparent;color:#fff;
+  box-shadow:0 3px 12px rgba(192,132,252,.4);
+}
+
+/* modal body */
+.m-body{padding:20px 24px 28px;display:flex;gap:20px}
+.m-poster{
+  width:125px;flex-shrink:0;border-radius:10px;
+  object-fit:cover;aspect-ratio:2/3;
+  border:1px solid var(--rim);background:var(--ink3);
+}
+.m-right{flex:1;min-width:0}
+.m-title{font-size:1.85rem;font-weight:900;letter-spacing:-.5px;line-height:1;margin-bottom:10px}
+.m-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:6px}
+.tg{background:rgba(245,158,11,.12);color:var(--gold);border:1px solid rgba(245,158,11,.25)}
+.tb{background:var(--ink3);color:var(--dim);border:1px solid var(--rim)}
+.tn{background:rgba(192,132,252,.1);color:var(--neon);border:1px solid rgba(192,132,252,.2)}
+.m-desc{font-size:.88rem;line-height:1.8;color:rgba(238,240,255,.72);margin-bottom:14px}
+
+/* tv picker */
+#tvp{display:none}
+.m-sub{font-size:.88rem;font-weight:700;color:var(--neon);margin-bottom:8px;letter-spacing:.5px}
+.s-sel{
+  background:var(--ink3);border:1px solid var(--rim);
+  color:var(--txt);font-family:'Outfit',sans-serif;
+  font-size:.82rem;padding:7px 12px;border-radius:8px;
+  outline:none;cursor:pointer;margin-bottom:10px;
+}
+.ep-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:6px;max-height:155px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--ink3) transparent;
+}
+.ep{
+  padding:7px 8px;border-radius:7px;
+  font-size:.73rem;font-weight:500;
+  background:var(--ink3);border:1px solid var(--rim);
+  color:var(--dim);cursor:pointer;transition:all .18s;
+  text-align:left;line-height:1.45;
+}
+.ep:hover,.ep.on{
+  background:linear-gradient(135deg,rgba(192,132,252,.25),rgba(129,140,248,.25));
+  border-color:rgba(192,132,252,.4);color:var(--txt);
+}
+
+/* cast */
+.cast-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-top:4px}
+.cast-row::-webkit-scrollbar{display:none}
+.person{flex:0 0 66px;text-align:center}
+.p-av{
+  width:52px;height:52px;border-radius:50%;
+  object-fit:cover;display:block;
+  margin:0 auto 5px;
+  background:var(--ink3);border:2px solid var(--rim);
+}
+.p-nm{font-size:.6rem;color:var(--dim);line-height:1.35}
+
+@media(max-width:640px){
+  #nav{padding:0 14px}
+  .nav-tabs{display:none}
+  #q{width:140px}
+  main{padding:0 14px 60px}
+  .hero-body{padding:0 14px 62px}
+  .h-title{font-size:2.4rem}
+  .m-body{flex-direction:column}
+  .m-poster{width:90px}
+  .arr.l{left:-10px}.arr.r{right:-10px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo" onclick="goHome()">NEXUS</div>
+  <ul class="nav-tabs">
+    <li><a class="on" id="nHome" onclick="goHome()">Home</a></li>
+    <li><a onclick="showGrid('tvshows','📺 Popular TV Shows')">TV Shows</a></li>
+    <li><a onclick="showGrid('tvcurrent','🔴 On Air Tonight')">On Air</a></li>
+    <li><a onclick="showGrid('search','🔍 Search Results','')">Search</a></li>
+  </ul>
+  <div class="search-box">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="q" placeholder="Search shows…" autocomplete="off"/>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hbg"></div>
+  <div class="hero-body">
+    <div class="h-label">Trending Now</div>
+    <div class="h-title" id="hTitle">—</div>
+    <div class="h-meta" id="hMeta"></div>
+    <div class="h-desc" id="hDesc"></div>
+    <div class="h-btns" id="hBtns"></div>
+  </div>
+  <div class="h-dots" id="hDots"></div>
+</section>
+
+<!-- MAIN -->
+<main>
+  <!-- HOME -->
+  <div id="hp">
+    <div class="section">
+      <div class="sec-hd">
+        <div class="sec-t">🔥 Trending Shows</div>
+        <span class="see" onclick="showGrid('trending','🔥 Trending Shows')">See all</span>
+      </div>
+      <div class="rw">
+        <button class="arr l" onclick="scr('tr',-1)">&#8249;</button>
+        <div class="row" id="tr"></div>
+        <button class="arr r" onclick="scr('tr',1)">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-hd">
+        <div class="sec-t">📺 Popular Series</div>
+        <span class="see" onclick="showGrid('tvshows','📺 Popular Series')">See all</span>
+      </div>
+      <div class="rw">
+        <button class="arr l" onclick="scr('ps',-1)">&#8249;</button>
+        <div class="row" id="ps"></div>
+        <button class="arr r" onclick="scr('ps',1)">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-hd">
+        <div class="sec-t">🔴 On Air Tonight</div>
+        <span class="see" onclick="showGrid('tvcurrent','🔴 On Air Tonight')">See all</span>
+      </div>
+      <div class="rw">
+        <button class="arr l" onclick="scr('oa',-1)">&#8249;</button>
+        <div class="row" id="oa"></div>
+        <button class="arr r" onclick="scr('oa',1)">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-hd">
+        <div class="sec-t">⭐ Top Rated</div>
+        <span class="see" onclick="showGrid('toprated','⭐ Top Rated')">See all</span>
+      </div>
+      <div class="rw">
+        <button class="arr l" onclick="scr('tp',-1)">&#8249;</button>
+        <div class="row" id="tp"></div>
+        <button class="arr r" onclick="scr('tp',1)">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-hd"><div class="sec-t">🌐 Web / Streaming</div></div>
+      <div class="rw">
+        <button class="arr l" onclick="scr('wb',-1)">&#8249;</button>
+        <div class="row" id="wb"></div>
+        <button class="arr r" onclick="scr('wb',1)">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID PAGE -->
+  <div id="gp">
+    <div class="g-title" id="gLabel"></div>
+    <div class="spin" id="gSpin"></div>
+    <div class="grid" id="gGrid"></div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div id="ov" onclick="closeEv(event)">
+  <div class="modal">
+    <button class="m-close" onclick="closeAll()">✕</button>
+    <div class="player" id="player">
+      <div class="player-ph">
+        <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        <span>Loading stream…</span>
+      </div>
+    </div>
+    <div class="srcs" id="srcs"></div>
+    <div class="m-body">
+      <img class="m-poster" id="mPoster" src="" alt=""/>
+      <div class="m-right">
+        <div class="m-title" id="mTitle">—</div>
+        <div class="m-tags" id="mTags"></div>
+        <div class="m-desc" id="mDesc"></div>
+        <div id="tvp">
+          <div class="m-sub">Episodes</div>
+          <select class="s-sel" id="sSel" onchange="loadEps()"></select>
+          <div class="ep-grid" id="epGrid"></div>
+        </div>
+        <div class="m-sub" style="margin-top:14px">Cast</div>
+        <div class="cast-row" id="castRow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+const TVAPI = 'https://api.tvmaze.com';
+
+// Build stream sources using IMDB ID (provided by TVMaze for free)
+// These are the most reliable embeds that actually work in iframes
+function getSrcs(imdbId, s, e) {
+  if (!imdbId) return [
+    { l:'⚡ VidSrc',   u:`https://vidsrc.me/embed/tv?imdb=${imdbId}&season=${s}&episode=${e}` },
+  ];
+  return [
+    { l:'⚡ VidSrc',   u:`https://vidsrc.me/embed/tv?imdb=${imdbId}&season=${s}&episode=${e}` },
+    { l:'🎬 VidLink',  u:`https://vidlink.pro/tv/${imdbId}/${s}/${e}?autoplay=true` },
+    { l:'▶ 2Embed',   u:`https://www.2embed.stream/embed/tv/${imdbId}/${s}/${e}` },
+    { l:'🌐 SmashyStream', u:`https://player.smashy.stream/tv/${imdbId}?s=${s}&e=${e}` },
+  ];
+}
+
+// ─ fetch helpers ────────────────────────────────────────
+async function tvFetch(path) {
+  try {
+    const r = await fetch(TVAPI + path);
+    return r.ok ? r.json() : null;
+  } catch { return null; }
+}
+
+// ─ card html ────────────────────────────────────────────
+function cHTML(show) {
+  const s = show.show || show;
+  const name = s.name || '—';
+  const yr = (s.premiered || '').slice(0, 4);
+  const rat = s.rating?.average ? `★ ${s.rating.average}` : '';
+  const img = s.image?.medium || s.image?.original || '';
+  const poster = img || `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='172' height='258'><rect fill='%2310121f' width='172' height='258'/><text x='50%25' y='50%25' fill='%237c85a8' font-size='12' text-anchor='middle' dominant-baseline='middle'>No Image</text></svg>`;
+  return `<div class="card" onclick="openShow(${s.id})">
+    <img class="c-img" src="${poster}" alt="" loading="lazy"/>
+    <div class="c-ov"><div class="c-play">▶</div></div>
+    <div class="c-info">
+      <div class="c-ti">${name}</div>
+      <div class="c-mt"><span>${yr}</span><span class="g">${rat}</span></div>
+    </div>
+  </div>`;
+}
+
+// ─ skeleton ─────────────────────────────────────────────
+function skels(id, n = 10) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = Array(n).fill(`<div class="sk sk-c"></div>`).join('');
+}
+
+// ─ row loader ───────────────────────────────────────────
+async function loadRow(rowId, path) {
+  skels(rowId);
+  const data = await tvFetch(path);
+  if (!data) return;
+  const el = document.getElementById(rowId);
+  if (!el) return;
+  el.innerHTML = (Array.isArray(data) ? data : []).slice(0, 25).map(d => cHTML(d.show || d)).join('');
+}
+
+function scr(id, dir) {
+  const el = document.getElementById(id);
+  if (el) el.scrollBy({ left: dir * 600, behavior: 'smooth' });
+}
+
+// ─ HERO ─────────────────────────────────────────────────
+let HL = [], HI = 0, HTimer;
+
+async function loadHero() {
+  const data = await tvFetch('/shows?page=0');
+  if (!data) return;
+  HL = data.filter(s => s.image?.original && s.rating?.average > 7).slice(0, 8);
+  buildDots();
+  setHero(0);
+  HTimer = setInterval(() => { HI = (HI + 1) % HL.length; setHero(HI); }, 7500);
+}
+
+function buildDots() {
+  document.getElementById('hDots').innerHTML =
+    HL.map((_, i) => `<div class="dot${i === 0 ? ' on' : ''}" onclick="setHero(${i})"></div>`).join('');
+}
+
+function setHero(i) {
+  HI = i;
+  const s = HL[i];
+  document.getElementById('hbg').style.backgroundImage = `url(${s.image?.original || s.image?.medium || ''})`;
+  document.getElementById('hTitle').textContent = s.name || '';
+  const yr = (s.premiered || '').slice(0, 4);
+  const genres = (s.genres || []).slice(0, 3);
+  const rat = s.rating?.average || '';
+  document.getElementById('hMeta').innerHTML = `
+    ${rat ? `<span class="rat">★ ${rat}</span>` : ''}
+    ${yr ? `<span class="pill">${yr}</span>` : ''}
+    ${genres.map(g => `<span class="pill">${g}</span>`).join('')}
+    ${s.network?.name ? `<span>${s.network.name}</span>` : ''}`;
+  document.getElementById('hDesc').textContent = (s.summary || '').replace(/<[^>]*>/g, '');
+  document.getElementById('hBtns').innerHTML = `
+    <button class="btn btn-w" onclick="openShow(${s.id})">▶ Watch Now</button>
+    <button class="btn btn-i" onclick="openShow(${s.id})">ℹ More Info</button>`;
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+}
+
+// ─ GRID / SEARCH PAGE ───────────────────────────────────
+const GRID_PATHS = {
+  trending:  '/shows?page=0',
+  tvshows:   '/shows?page=1',
+  tvcurrent: '/schedule/web?date=' + new Date().toISOString().slice(0, 10),
+  toprated:  '/shows?page=2',
+};
+
+async function showGrid(type, label, query) {
+  document.getElementById('hp').classList.add('off');
+  document.getElementById('gp').classList.add('on');
+  document.getElementById('gLabel').textContent = label;
+  document.getElementById('gGrid').innerHTML = '';
+  document.getElementById('gSpin').style.display = 'block';
+  document.querySelectorAll('.nav-tabs a').forEach(a => a.classList.remove('on'));
+
+  let data;
+  if (type === 'search') {
+    const q = query !== undefined ? query : document.getElementById('q').value.trim();
+    if (!q) { goHome(); return; }
+    data = await tvFetch(`/search/shows?q=${encodeURIComponent(q)}`);
+  } else {
+    data = await tvFetch(GRID_PATHS[type] || GRID_PATHS.trending);
+  }
+
+  document.getElementById('gSpin').style.display = 'none';
+  if (!data?.length) {
+    document.getElementById('gGrid').innerHTML = `<div class="empty">Nothing found.</div>`;
+    return;
+  }
+  document.getElementById('gGrid').innerHTML = data.slice(0, 40).map(d => cHTML(d.show || d)).join('');
+}
+
+function goHome() {
+  document.getElementById('hp').classList.remove('off');
+  document.getElementById('gp').classList.remove('on');
+  document.getElementById('q').value = '';
+  document.querySelectorAll('.nav-tabs a').forEach(a => a.classList.remove('on'));
+  document.getElementById('nHome').classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// search input
+let ST;
+document.getElementById('q').addEventListener('input', function () {
+  clearTimeout(ST);
+  const v = this.value.trim();
+  if (!v) { goHome(); return; }
+  ST = setTimeout(() => showGrid('search', `🔍 "${v}"`, v), 400);
+});
+
+// ─ MODAL ────────────────────────────────────────────────
+let curIMDB, curS = 1, curE = 1;
+
+async function openShow(tvmazeId) {
+  curS = 1; curE = 1;
+  document.getElementById('ov').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  resetModal();
+
+  const [show, cast, eps] = await Promise.all([
+    tvFetch(`/shows/${tvmazeId}`),
+    tvFetch(`/shows/${tvmazeId}/cast`),
+    tvFetch(`/shows/${tvmazeId}/episodes`),
+  ]);
+
+  if (!show) { closeAll(); return; }
+
+  // Get IMDB ID from TVMaze externals — this is what the stream embeds need
+  curIMDB = show.externals?.imdb || '';
+
+  const name = show.name || '—';
+  const yr = (show.premiered || '').slice(0, 4);
+  const rat = show.rating?.average;
+  const desc = (show.summary || 'No summary available.').replace(/<[^>]*>/g, '');
+  const poster = show.image?.medium || show.image?.original || '';
+  const genres = show.genres || [];
+  const network = show.network?.name || show.webChannel?.name || '';
+  const status = show.status || '';
+
+  document.getElementById('mTitle').textContent = name;
+  document.getElementById('mPoster').src = poster;
+  document.getElementById('mDesc').textContent = desc;
+  document.getElementById('mTags').innerHTML = `
+    ${rat ? `<span class="tag tg">★ ${rat}</span>` : ''}
+    ${yr ? `<span class="tag tb">${yr}</span>` : ''}
+    ${status ? `<span class="tag tb">${status}</span>` : ''}
+    ${network ? `<span class="tag tb">${network}</span>` : ''}
+    ${genres.map(g => `<span class="tag tn">${g}</span>`).join('')}`;
+
+  // Cast
+  document.getElementById('castRow').innerHTML = (cast || []).slice(0, 15).map(c => {
+    const p = c.person;
+    return `<div class="person">
+      <img class="p-av" src="${p?.image?.medium || ''}" onerror="this.style.opacity='.15'" alt=""/>
+      <div class="p-nm">${p?.name || ''}</div>
+    </div>`;
+  }).join('');
+
+  // Episodes
+  if (eps?.length) {
+    document.getElementById('tvp').style.display = 'block';
+    const seasons = [...new Set(eps.map(e => e.season))].sort((a, b) => a - b);
+    document.getElementById('sSel').innerHTML = seasons.map(s => `<option value="${s}">Season ${s}</option>`).join('');
+    document.getElementById('sSel').dataset.eps = JSON.stringify(eps);
+    renderEps(eps, 1);
+  }
+  buildSrcs();
+}
+
+function renderEps(eps, season) {
+  const filtered = eps.filter(e => e.season === season);
+  document.getElementById('epGrid').innerHTML = filtered.map((ep, i) =>
+    `<div class="ep${i === 0 ? ' on' : ''}" onclick="pickEp(${ep.season},${ep.number},this)">
+      Ep ${ep.number}<br><span style="font-size:.62rem;opacity:.65">${(ep.name || '').slice(0, 18)}</span>
+    </div>`).join('');
+}
+
+function loadEps() {
+  const s = parseInt(document.getElementById('sSel').value);
+  curS = s; curE = 1;
+  renderEps(JSON.parse(document.getElementById('sSel').dataset.eps || '[]'), s);
+  buildSrcs();
+}
+
+function pickEp(s, e, el) {
+  curS = s; curE = e;
+  document.querySelectorAll('.ep').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  buildSrcs();
+}
+
+function buildSrcs(idx = 0) {
+  const sources = getSrcs(curIMDB, curS, curE);
+  document.getElementById('srcs').innerHTML =
+    `<span class="src-lbl">Stream:</span>` +
+    sources.map((s, i) => `<button class="src${i === idx ? ' on' : ''}" onclick="switchSrc(${i})">${s.l}</button>`).join('');
+  loadPlayer(sources[idx].u);
+}
+
+function switchSrc(i) { buildSrcs(i); }
+
+// Block popups & redirects from iframe ads
+window.open = () => null;
+
+function loadPlayer(url) {
+  const p = document.getElementById('player');
+  p.innerHTML = '';
+
+  const fr = document.createElement('iframe');
+  fr.src = url;
+  fr.setAttribute('allowfullscreen', '');
+  fr.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+  p.appendChild(fr);
+
+  // control bar
+  const bar = document.createElement('div');
+  bar.className = 'player-bar';
+  bar.innerHTML = `
+    <button class="p-btn" title="Rotate" onclick="rotatePlayer()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <button class="p-btn" title="Fullscreen" onclick="fsPlayer()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+    <button class="p-btn" title="Close" onclick="closeAll()" style="background:rgba(244,63,94,.5);border-color:rgba(244,63,94,.4)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+  p.appendChild(bar);
+}
+
+// ── FULLSCREEN ────────────────────────────────────────────
+let isFull = false, isRotated = false;
+
+function fsPlayer() {
+  const p = document.getElementById('player');
+  if (isRotated) { isRotated = false; p.classList.remove('rotated'); }
+  if (!isFull) {
+    // try native fullscreen on the player div first
+    if (p.requestFullscreen) p.requestFullscreen();
+    else if (p.webkitRequestFullscreen) p.webkitRequestFullscreen();
+    else { p.classList.add('fs'); document.body.style.overflow='hidden'; }
+    isFull = true;
+  } else {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    else { p.classList.remove('fs'); document.body.style.overflow=''; }
+    isFull = false;
+  }
+}
+
+function rotatePlayer() {
+  const p = document.getElementById('player');
+  if (isFull) { fsPlayer(); } // exit fullscreen first
+  isRotated = !isRotated;
+  p.classList.toggle('rotated', isRotated);
+  document.body.style.overflow = isRotated ? 'hidden' : '';
+}
+
+// exit CSS fullscreen/rotate when ESC pressed
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) isFull = false;
+});
+
+function resetModal() {
+  isFull = false; isRotated = false;
+  const p = document.getElementById('player');
+  p.classList.remove('fs','rotated');
+  document.getElementById('mTitle').textContent = 'Loading…';
+  document.getElementById('mPoster').src = '';
+  document.getElementById('mTags').innerHTML = '';
+  document.getElementById('mDesc').textContent = '';
+  document.getElementById('castRow').innerHTML = '';
+  document.getElementById('tvp').style.display = 'none';
+  document.getElementById('epGrid').innerHTML = '';
+  document.getElementById('srcs').innerHTML = '';
+  p.innerHTML = `<div class="player-ph"><svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg><span>Loading stream…</span></div>`;
+}
+
+function closeEv(e) {
+  if (e.target !== document.getElementById('ov')) return;
+  closeAll();
+}
+function closeAll() {
+  // exit any native fullscreen
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+  isFull = false; isRotated = false;
+  const p = document.getElementById('player');
+  p.classList.remove('fs','rotated');
+  document.getElementById('ov').classList.remove('open');
+  document.body.style.overflow = '';
+  p.innerHTML = ''; // kill audio/video
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+// ─ INIT ─────────────────────────────────────────────────
+loadHero();
+loadRow('tr', '/shows?page=0');
+loadRow('ps', '/shows?page=1');
+loadRow('oa', '/schedule/web?date=' + new Date().toISOString().slice(0, 10));
+loadRow('tp', '/shows?page=2');
+loadRow('wb', '/shows?page=3');
+</script>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--rim);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:relative;z-index:1">
+  <div style="font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:900;background:linear-gradient(130deg,#fff 0%,var(--neon) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">NEXUS</div>
+  <div style="font-size:.8rem;color:var(--dim);text-align:center">
+    Made with ❤️ by <a href="https://whatsapp.com/channel/0029Vb9AcCa0rGiD0eJYsQ1n" target="_blank" rel="noopener" style="color:var(--neon);font-weight:700;text-decoration:none">emmyhenz</a>
+  </div>
+  <div style="font-size:.72rem;color:var(--dim)">© 2025 NEXUS</div>
+</footer>
+</body>
+</html>
